@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+def webAssetsDirectory = layout.buildDirectory.dir('generated/webAssets')
+
+tasks.register('syncWebAssets', Sync) {
+    from(rootProject.file('../dist')) {
+        exclude 'downloads/**'
+        exclude '.nojekyll'
+    }
+    into(webAssetsDirectory)
+}
+
+android {
+    namespace 'io.github.slunta.microcontroller'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.slunta.microcontroller'
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    sourceSets {
+        main.assets.srcDir(webAssetsDirectory)
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild').configure {
+    dependsOn(tasks.named('syncWebAssets'))
+}

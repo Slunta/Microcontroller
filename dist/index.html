@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111a30">
+  <meta name="description" content="Practice microcontroller concepts and take a graded RP2040 exam.">
+  <title>Microcontroller Practice Lab</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="questions.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbol-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-3-3-6-3-9-2v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-3-1-6-1-9 2Zm0 0v15"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h3m0 9 3 3 5-6"/></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c5 0 9 12 14 12h2m-4-4 4 4-4 4M3 18h2c1.6 0 3-1.2 4.5-3m5-6C16 7.2 17.4 6 19 6h2m-4-4 4 4-4 4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to content</a>
+  <aside class="sidebar">
+    <a class="brand" href="#home">
+      <span class="brand-icon"><svg aria-hidden="true"><use href="#i-chip"/></svg></span>
+      <span>Microcontroller<small>Practice Lab</small></span>
+    </a>
+    <nav aria-label="Study modes">
+      <a href="#home" data-route="home"><svg aria-hidden="true"><use href="#i-grid"/></svg> Overview</a>
+      <a href="#practice" data-route="practice"><svg aria-hidden="true"><use href="#i-book"/></svg> Practice</a>
+      <a href="#exam" data-route="exam"><svg aria-hidden="true"><use href="#i-clipboard"/></svg> Exam Mode</a>
+    </nav>
+    <div class="sidebar-footer">WS 2025/26<br><span>RP2040 question bank</span></div>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div id="view"></div>
+    <noscript>Enable JavaScript to use the practice lab.</noscript>
+  </main>
+</body>
+</html>
