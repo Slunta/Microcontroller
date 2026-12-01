@@ -2,6 +2,7 @@
 
 A browser-based study tool and offline Android app for the 60-question RP2040 question bank from WS 2025/26.
 
+- **Study Guide** covers all 14 lecture topics, with worked examples, course slide references, and theory self-checks. It is included in the offline app.
 - **Practice** displays the full question bank, with feedback for each question and a grade for the full set.
 - **Exam Mode** presents one question at a time. Each submission is locked. The final screen shows the grade and separate lists of correct and incorrect answers. Incorrect items show your selection and the answer key.
 - Each question earns one point for an exact match. The grade thresholds use strict comparisons at 87.5%, 75%, 62.5%, and 50%.

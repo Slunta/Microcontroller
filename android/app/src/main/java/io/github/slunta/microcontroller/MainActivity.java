@@ -27,6 +27,8 @@ public final class MainActivity extends Activity {
         types.put("styles.css", "text/css");
         types.put("questions.js", "text/javascript");
         types.put("app.js", "text/javascript");
+        types.put("guide-data.js", "text/javascript");
+        types.put("guide.js", "text/javascript");
         types.put("icon.svg", "image/svg+xml");
         types.put("board.webp", "image/webp");
         MIME_TYPES = Collections.unmodifiableMap(types);

@@ -6,7 +6,7 @@ const storageKey = 'microcontroller-lab:v1';
 const view = document.querySelector('#view');
 const icon = name => `<svg aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 const gradingScale = 'Grade 1 above 87.5% · 2 above 75% · 3 above 62.5% · 4 above 50% · 5 at 50% or below';
-const routes = new Set(['home', 'practice', 'exam']);
+const routes = new Set(['home', 'guide', 'practice', 'exam']);
 const formatPercent = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 
 function readState() {
@@ -97,13 +97,19 @@ function renderHome() {
         <p>Review the course question bank at your own pace or take a graded exam.</p>
         <div class="actions">
           <a class="action primary" href="#exam">${icon('clipboard')} ${examLabel()}</a>
-          <a class="action secondary" href="#practice">Open practice</a>
+          <a class="action secondary" href="#guide">Read study guide</a>
         </div>
       </div>
     </section>
     <section class="home-section" aria-labelledby="study-heading">
       <h2 id="study-heading">Study modes</h2>
       <div class="mode-grid">
+        <article class="mode-card">
+          <span class="tile-icon guide">${icon('guide')}</span>
+          <h3>Study Guide</h3>
+          <p>Review all 14 lectures with diagrams, worked examples, and theory self-checks.</p>
+          <a class="action" href="#guide">Read study guide</a>
+        </article>
         <article class="mode-card">
           <span class="tile-icon">${icon('book')}</span>
           <h3>Practice</h3>
@@ -339,16 +345,18 @@ function renderPractice(attempt) {
 }
 
 function render(moveFocus = false, focusSelector = 'h1') {
-  const hash = location.hash.slice(1);
-  const route = routes.has(hash) ? hash : 'home';
+  const [section, chapterId] = location.hash.slice(1).split('/');
+  const route = routes.has(section) ? section : 'home';
   for (const link of document.querySelectorAll('[data-route]')) {
     if (link.dataset.route === route) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-  const titles = { home: '', practice: 'Practice · ', exam: 'Exam Mode · ' };
+  const titles = { home: '', guide: 'Study Guide · ', practice: 'Practice · ', exam: 'Exam Mode · ' };
   document.title = titles[route] + 'Microcontroller Practice Lab';
   if (route === 'home') {
     renderHome();
+  } else if (route === 'guide') {
+    renderStudyGuide(chapterId);
   } else {
     if (!state[route]) {
       state[route] = newAttempt();
